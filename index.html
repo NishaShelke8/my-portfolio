@@ -1,81 +1,598 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Awesome Website</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisha Shelke - Personal Portfolio">
+<title>Nisha Shelke | Portfolio</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b1020;
-      color: white;
-      text-align: center;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    nav {
-      padding: 25px;
-      background: #141b30;
-      font-size: 22px;
-      font-weight: bold;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    .hero {
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 30px;
-      background: radial-gradient(circle at top, #283d77, #0b1020 65%);
-    }
+:root {
+  --bg: #080b16;
+  --card: #111629;
+  --purple: #9270ff;
+  --text: #f5f5ff;
+  --muted: #a3a8bc;
+}
 
-    h1 {
-      font-size: clamp(38px, 7vw, 70px);
-      margin-bottom: 20px;
-    }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
 
-    p {
-      color: #c4cce0;
-      font-size: 18px;
-      line-height: 1.7;
-      max-width: 600px;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    a {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 15px 30px;
-      border-radius: 30px;
-      background: #7865ff;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(8,11,22,.85);
+  backdrop-filter: blur(15px);
+  z-index: 1000;
+  border-bottom: 1px solid #ffffff10;
+}
 
-    footer {
-      padding: 25px;
-      color: #aab2c5;
-    }
-  </style>
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: white;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--purple);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+section {
+  padding: 100px 9%;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(ellipse at 80% 45%, #39247855, transparent 40%);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #9270ff66;
+  color: #bbaaff;
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-bottom: 25px;
+  background: #9270ff12;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 76px);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#a58bff,#63d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 550px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 23px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.primary {
+  color: white;
+  background: linear-gradient(90deg,#7954ef,#a47bff);
+  box-shadow: 0 8px 30px #7954ef44;
+}
+
+.secondary {
+  border: 1px solid #ffffff35;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.hero-art {
+  width: 330px;
+  height: 330px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%,#b6a1ff,#7251e8 45%,#18142e 75%);
+  box-shadow: 0 0 100px #855fff44;
+  animation: float 5s ease-in-out infinite;
+}
+
+.hero-art span {
+  font-size: 100px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 10px 40px #2c145b;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-20px)}
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading h2 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-box {
+  max-width: 850px;
+  margin: auto;
+  padding: 40px;
+  background: var(--card);
+  border: 1px solid #ffffff10;
+  border-radius: 18px;
+}
+
+.about-box p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.stat {
+  padding: 22px;
+  background: #1b2140;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat h3 {
+  color: #aa92ff;
+  font-size: 28px;
+}
+
+.stat p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.skills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.skill {
+  padding: 17px 25px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid #9270ff30;
+  color: #d6ccff;
+  transition: .3s;
+}
+
+.skill:hover {
+  background: #302355;
+  transform: translateY(-5px);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid #ffffff12;
+  border-radius: 15px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  border-color: var(--purple);
+}
+
+.project-icon {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.project h3 {
+  margin-bottom: 12px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project a {
+  display: inline-block;
+  color: #ad98ff;
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+.contact-box {
+  max-width: 700px;
+  text-align: center;
+  margin: auto;
+  padding: 45px 25px;
+  background: linear-gradient(135deg,#25194b,#131b35);
+  border: 1px solid #9270ff33;
+  border-radius: 20px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 20px 0;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid #ffffff12;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:850px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    justify-content: center;
+    padding-top: 130px;
+  }
+
+  .hero-art {
+    width: 210px;
+    height: 210px;
+  }
+
+  .hero-art span {
+    font-size: 65px;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:600px) {
+  nav {padding:18px 6%}
+
+  .menu-btn {display:block}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#111629;
+    flex-direction:column;
+    padding:25px;
+  }
+
+  .nav-links.active {display:flex}
+
+  section {padding:75px 6%}
+
+  .section-heading h2 {font-size:30px}
+
+  .project-grid {grid-template-columns:1fr}
+
+  .stats {grid-template-columns:1fr}
+
+  .about-box {padding:25px}
+}
+</style>
 </head>
+
 <body>
 
-  <nav>MY AWESOME WEBSITE</nav>
+<nav>
+  <a href="#home" class="logo">NISHA<span>.</span></a>
 
-  <section class="hero">
-    <h1>Welcome to My Website</h1>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#contact" onclick="closeMenu()">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+
+  <div class="hero-content reveal">
+    <div class="tag">✦ WELCOME TO MY PORTFOLIO</div>
+
+    <h1>
+      Hi, I'm <span class="gradient">Nisha Shelke</span>
+    </h1>
+
+    <h2 class="gradient" style="font-size:25px;margin-bottom:20px">
+      Creative Developer & Designer
+    </h2>
+
     <p>
-      Discover something amazing.
-      This is my new website, designed
-      to share my ideas with the world.
+      I love exploring technology, creating beautiful
+      websites and turning creative ideas into
+      meaningful digital experiences.
     </p>
-    <a href="mailto:hello@example.com">Contact Me</a>
-  </section>
 
-  <footer>© 2026 My Awesome Website</footer>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">
+        Explore My Work ↗
+      </a>
+
+      <a href="#contact" class="btn secondary">
+        Contact Me
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <span>N</span>
+  </div>
+
+</section>
+
+<section id="about">
+  <div class="section-heading reveal">
+    <h2>About <span class="gradient">Me</span></h2>
+    <p>Get to know me better</p>
+  </div>
+
+  <div class="about-box reveal">
+    <p>
+      Hello! I'm Nisha Shelke. I'm passionate about
+      technology, creativity and learning new skills.
+      I enjoy exploring web development, designing
+      modern interfaces and building projects that
+      make a difference.
+      <br><br>
+      My goal is to continuously improve my knowledge,
+      work on exciting ideas and create something
+      meaningful through technology.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>01+</h3>
+        <p>Creative Projects</p>
+      </div>
+
+      <div class="stat">
+        <h3>100%</h3>
+        <p>Dedication</p>
+      </div>
+
+      <div class="stat">
+        <h3>∞</h3>
+        <p>Learning Mindset</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-heading reveal">
+    <h2>My <span class="gradient">Skills</span></h2>
+    <p>Technologies and tools I enjoy exploring</p>
+  </div>
+
+  <div class="skills reveal">
+    <div class="skill">HTML5</div>
+    <div class="skill">CSS3</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Web Design</div>
+    <div class="skill">GitHub</div>
+    <div class="skill">Creative Thinking</div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-heading reveal">
+    <h2>My <span class="gradient">Projects</span></h2>
+    <p>A collection of my creative work</p>
+  </div>
+
+  <div class="project-grid">
+
+    <div class="project reveal">
+      <div class="project-icon">🌐</div>
+      <h3>Personal Portfolio</h3>
+      <p>
+        A modern personal portfolio website
+        showcasing my skills, creativity and work.
+      </p>
+      <a href="#home">Explore Project ↗</a>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-icon">💡</div>
+      <h3>Creative Website</h3>
+      <p>
+        A creative web experience designed
+        with modern layouts and beautiful styling.
+      </p>
+      <a href="#contact">Coming Soon ↗</a>
+    </div>
+
+    <div class="project reveal">
+      <div class="project-icon">🚀</div>
+      <h3>Future Project</h3>
+      <p>
+        More exciting ideas and innovative
+        projects will be added here.
+      </p>
+      <a href="#contact">Coming Soon ↗</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-box reveal">
+    <h2>Let's Create Something <span class="gradient">Amazing!</span></h2>
+
+    <p>
+      Have an idea, opportunity or project?
+      I'd love to hear from you. Let's connect
+      and create something wonderful together.
+    </p>
+
+    <!-- Replace with your real email address -->
+    <a href="mailto:your-email@example.com"
+       class="btn primary">
+       Say Hello ✉
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Nisha Shelke. Made with ❤️ and creativity.
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navLinks')
+    .classList.toggle('active');
+}
+
+function closeMenu() {
+  document.getElementById('navLinks')
+    .classList.remove('active');
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
 </html>
